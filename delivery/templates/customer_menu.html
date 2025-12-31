@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+
+<h3>Welcome {{ username }}!</h3>
+
+<a href="{% url 'view_cart' username %}" class="btn btn-info">View Cart</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Picture</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Veg?</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for item in itemList %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td><img src="{{ item.picture }}"></td>
+            <td>{{ item.description }}</td>
+            <td>₹{{ item.price }}</td>
+            <td>{{ item.vegeterian }}</td>
+            <td>
+                <div class="action-group">
+                    <a href="{% url 'add_to_cart' item.id username %}" class="btn btn-primary">
+                        Add to Cart
+                    </a>
+                    <a href="{% url 'delete_menu' item.id %}" class="btn btn-danger">
+                        Delete
+                    </a>
+                </div>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+</div>
+{% endblock %}

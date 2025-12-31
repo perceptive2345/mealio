@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+
+<h2>Menu Items</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Picture</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Veg?</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for item in itemList %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td><img src="{{ item.picture }}"></td>
+            <td>{{ item.description }}</td>
+            <td>₹{{ item.price }}</td>
+            <td>{{ item.vegeterian }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<hr>
+
+<h2>Add Menu Item</h2>
+
+<form action="{% url 'update_menu' restaurant.id %}" method="post">
+    {% csrf_token %}
+
+    <label>Item Name</label>
+    <input type="text" name="name" required>
+
+    <label>Description</label>
+    <textarea name="description" required></textarea>
+
+    <label>Price</label>
+    <input type="number" step="0.01" name="price" required>
+
+    <div class="checkbox-group">
+        <input type="checkbox" name="vegeterian" id="veg">
+        <label for="veg">Vegetarian</label>
+    </div>
+
+    <label>Image URL</label>
+    <input type="text" name="picture">
+
+    <button class="btn btn-primary">Add Item</button>
+</form>
+
+</div>
+{% endblock %}

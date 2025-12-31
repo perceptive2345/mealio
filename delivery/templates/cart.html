@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+
+<h3>{{ username }}'s Cart</h3>
+
+<table>
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for c in cartItems %}
+        <tr>
+            <td>{{ c.item.name }}</td>
+            <td>₹{{ c.item.price }}</td>
+            <td>{{ c.quantity }}</td>
+            <td>
+                <a href="{% url 'remove_cart' c.id username %}" class="btn btn-danger">
+                    Remove
+                </a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<p class="total-box">Total: ₹{{ total }}</p>
+
+<a href="{% url 'checkout' username %}" class="btn btn-primary">
+    Place Order
+</a>
+
+</div>
+{% endblock %}

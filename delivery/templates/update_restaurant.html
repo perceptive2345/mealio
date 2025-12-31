@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+
+    <h2>Update Restaurant</h2>
+
+    <form action="{% url 'update_restaurant' restaurant.id %}" method="post">
+        {% csrf_token %}
+
+        <label>Restaurant Name</label>
+        <input type="text"
+               name="name"
+               value="{{ restaurant.name }}"
+               required>
+
+        <label>Picture URL</label>
+        <input type="text"
+               name="picture"
+               value="{{ restaurant.picture }}"
+               required>
+
+        <label>Cuisine</label>
+        <input type="text"
+               name="cuisine"
+               value="{{ restaurant.cuisine }}"
+               required>
+
+        <label>Rating</label>
+        <input type="number"
+               name="rating"
+               min="0"
+               max="5"
+               step="0.5"
+               value="{{ restaurant.rating }}"
+               required>
+
+        <div style="margin-top: 20px;">
+            <button type="submit" class="btn-primary">
+                Update Restaurant
+            </button>
+
+            <a href="{% url 'open_show_restaurant' %}"
+               class="btn-warning"
+               style="margin-left:10px;
+                      padding: 10px 18px;
+                      border-radius: 8px;
+                      display: inline-block;
+                      font-weight: 600;
+                      text-align: center;">
+                Cancel
+            </a>
+        </div>
+    </form>
+
+</div>
+{% endblock %}

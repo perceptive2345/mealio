@@ -1,0 +1,187 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #eafaf1, #f6fff9);
+    min-height: 100vh;
+    color: #222;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
+
+/* ================= HEADINGS ================= */
+h1, h2, h3 {
+    margin-bottom: 20px;
+    color: #0f5132;
+}
+
+/* ================= LINKS ================= */
+a {
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    opacity: 0.9;
+}
+
+/* ================= TABLE ================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+
+thead {
+    background: #d1f7e3;
+}
+
+th, td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+tbody tr:hover {
+    background: #f4fdf8;
+}
+
+/* ================= IMAGES ================= */
+img {
+    width: 120px;
+    border-radius: 10px;
+}
+
+/* ================= BUTTON BASE ================= */
+.btn,
+button,
+a.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    min-width: 110px;
+}
+
+/* ================= BUTTON COLORS ================= */
+.btn-primary {
+    background: #22c55e;
+    color: white;
+}
+
+.btn-danger {
+    background: #ef4444;
+    color: white;
+}
+
+.btn-warning {
+    background: #3b82f6;
+    color: white;
+}
+
+.btn-info {
+    background: #0dcaf0;
+    color: white;
+}
+
+/* ================= ACTION BUTTON GROUP ================= */
+.action-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ================= FORMS ================= */
+form label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: 600;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+form textarea {
+    resize: none;
+}
+
+/* ================= CHECKBOX FIX ================= */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.checkbox-group input {
+    width: 18px;
+    height: 18px;
+}
+
+/* ================= AUTH (SIGN IN / SIGN UP) ================= */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.1);
+}
+
+.auth-card h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.auth-card button {
+    width: 100%;
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+/* ================= CART ================= */
+.total-box {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* ================= SUCCESS PAGE ================= */
+.success-box {
+    text-align: center;
+    padding: 40px;
+}
+
+.success-box h2 {
+    color: #22c55e;
+}

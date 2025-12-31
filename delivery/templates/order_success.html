@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container success-box">
+    <h2>🎉 Order Placed Successfully!</h2>
+    <p>Thank you {{ username }}. Your order has been placed.</p>
+
+    <a class="btn btn-primary"
+       href="{% url 'open_signin' %}">
+       Go to Home
+    </a>
+</div>
+
+{% endblock %}
+
